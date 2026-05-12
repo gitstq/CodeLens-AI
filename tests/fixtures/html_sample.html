@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Test Page</title>
+  <script src="app.js"></script>
+  <style>
+    body { font-family: Arial; }
+  </style>
+</head>
+<body>
+  <!-- html-001: img 缺少 alt 属性 -->
+  <img src="logo.png">
+  <img src="banner.jpg" alt="Website Banner">
+
+  <!-- html-003: 非语义化标签 -->
+  <div class="header">
+    <div class="nav">
+      <div class="nav-item">Home</div>
+      <div class="nav-item">About</div>
+      <div class="nav-item">Contact</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="article">
+      <div class="title">Article Title</div>
+      <div class="text">Article content here.</div>
+    </div>
+  </div>
+
+  <!-- html-005: 内联样式 -->
+  <div style="color: red; font-size: 16px;">Red text</div>
+  <p style="margin-top: 10px;">Some paragraph</p>
+
+  <!-- html-007: 废弃标签 -->
+  <center>Centered content</center>
+  <font color="blue">Blue text</font>
+  <marquee>Scrolling text</marquee>
+
+  <!-- html-008: 表单元素缺少 label -->
+  <form>
+    <input type="text" name="username" placeholder="Username">
+    <input type="password" name="password" placeholder="Password">
+    <textarea name="message" placeholder="Message"></textarea>
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- sec-002: eval 使用 -->
+  <script>
+    var userInput = document.querySelector('input').value;
+    eval(userInput);
+
+    // sec-004: 硬编码密钥
+    var apiKey = "sk-1234567890abcdef1234567890abcdef";
+    var secretKey = "my-super-secret-key-12345";
+
+    // sec-001: XSS 风险
+    document.getElementById('output').innerHTML = userInput;
+
+    // sec-007: 不安全的 HTTP 请求
+    fetch('http://api.example.com/data').then(function(response) {
+      return response.json();
+    });
+  </script>
+</body>
+</html>
